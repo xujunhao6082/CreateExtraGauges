@@ -26,6 +26,8 @@ repositories {
     maven { url = "https://cursemaven.com"}
     maven { url = "https://maven.liukrast.net"} //Deployer
     maven { url = "https://api.modrinth.com/maven" }
+    maven { url = "https://maven.bawnorton.com/releases" }
+    maven { url = "https://maven.enjarai.dev/mirrors" }
     flatDir {
         dirs 'libs'
     }
@@ -138,6 +140,10 @@ dependencies {
     implementation fileTree(dir: "${rootDir}/libs", include: ['*.jar'])
 
     // Compat
+    compileOnly(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.7-beta.3"))
+    implementation(jarJar("com.github.bawnorton.mixinsquared:mixinsquared-neoforge:0.3.7-beta.3"))
+
+    implementation(jarJar('org.apache.commons:commons-text:1.12.0'))
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }

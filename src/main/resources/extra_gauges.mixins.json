@@ -9,6 +9,7 @@
   "mixins": [
 	"BeltTunnelBlockEntityMixin",
 	"DisplayLinkBlockMixin",
+	"FactoryGaugeDisplaySourceMixinSquared",
 	"FactoryPanelBehaviourMixin",
 	"PackagerBlockEntityMixin",
 	"PackageRepackageHelperMixin",

@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
+import org.apache.commons.text.StringEscapeUtils;
 
 public class StringPanelBehaviour extends AbstractPanelBehaviour {
     public String value, join, regex, replacement;
@@ -137,23 +138,23 @@ public class StringPanelBehaviour extends AbstractPanelBehaviour {
     }
 
     public void setFilter(String join, String regex, String replace) {
-        this.join = join;
-        this.regex = regex;
-        this.replacement = replace;
+        this.join = StringEscapeUtils.unescapeJava(join);
+        this.regex = StringEscapeUtils.unescapeJava(regex);
+        this.replacement = StringEscapeUtils.unescapeJava(replace);
         blockEntity.notifyUpdate();
         checkForRedstoneInput();
     }
 
     public String getJoin() {
-        return join;
+        return StringEscapeUtils.escapeJava(join);
     }
 
     public String getRegex() {
-        return regex;
+        return StringEscapeUtils.escapeJava(regex);
     }
 
     public String getReplacement() {
-        return replacement;
+        return StringEscapeUtils.escapeJava(replacement);
     }
 
     /* DISPLAY LINK */
